@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #262626;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ログイン画面 */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#loginForm {
+    width: 100%;
+    max-width: 350px;
+    padding: 35px 25px;
+    border: 1px solid #dbdbdb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#loginForm h1 {
+    font-family: cursive;
+    font-size: 38px;
+    text-align: center;
+    margin: 10px 0 25px;
+}
+
+#loginForm input {
+    padding: 13px;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    background: #fafafa;
+    outline: none;
+}
+
+#loginForm button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px;
+    color: white;
+    background: #0095f6;
+    font-weight: bold;
+}
+
+#loginError {
+    color: #ed4956;
+    font-size: 13px;
+}
+
+/* メイン画面 */
+
+#app {
+    min-height: 100vh;
+}
+
+aside {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+    border-right: 1px solid #dbdbdb;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+aside h1 {
+    font-family: cursive;
+    font-size: 28px;
+    margin: 10px 10px 35px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav button,
+#logout {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 14px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #262626;
+    transition: background 0.2s;
+}
+
+nav button:hover,
+#logout:hover {
+    background: #f2f2f2;
+}
+
+#logout {
+    margin-top: auto;
+}
+
+main {
+    margin-left: 245px;
+    min-height: 100vh;
+    padding: 25px 40px;
+}
+
+header {
+    max-width: 850px;
+    margin: 0 auto 25px;
+    border-bottom: 1px solid #efefef;
+    padding-bottom: 15px;
+}
+
+header h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#content {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* コンテンツ */
+
+.card {
+    border: 1px solid #dbdbdb;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: white;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.action-button {
+    border: 0;
+    background: #0095f6;
+    color: white;
+    border-radius: 7px;
+    padding: 9px 16px;
+}
+
+input,
+textarea {
+    border: 1px solid #dbdbdb;
+    border-radius: 7px;
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+    aside {
+        width: 65px;
+        padding: 15px 5px;
+    }
+
+    aside h1 {
+        font-size: 0;
+        margin: 10px 0 25px;
+    }
+
+    aside h1::after {
+        content: "◎";
+        font-size: 25px;
+    }
+
+    nav button {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 3px;
+    }
+
+    nav button::first-letter {
+        font-size: 21px;
+    }
+
+    #logout {
+        font-size: 0;
+        text-align: center;
+    }
+
+    #logout::after {
+        content: "⋯";
+        font-size: 24px;
+    }
+
+    main {
+        margin-left: 65px;
+        padding: 15px;
+    }
+}
