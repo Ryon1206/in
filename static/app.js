@@ -36,26 +36,175 @@ async function request(url, options = {}) {
     return data;
 }
 
-function showError(error) {
-    content.innerHTML = "";
-    const box = document.createElement("div");
-    box.className = "card";
-    box.textContent = error.message || "エラーが発生しました";
-    content.appendChild(box);
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
 }
 
-function showData(data) {
+function getUser(data) {
+    return data?.user || data?.owner || data?.media?.user || data;
+}
+
+function getImage(data) {
+    const candidates =
+        data?.image_versions2?.candidates ||
+        data?.image_versions?.candidates ||
+        data?.thumbnail_resources;
+
+    if (Array.isArray(candidates) && candidates.length) {
+        return candidates[0].url;
+    }
+
+    return data?.profile_pic_url ||
+        data?.profile_picture_url ||
+        data?.thumbnail_url ||
+        null;
+}
+
+function createImage(url, className = "") {
+    if (!url) return null;
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "";
+    img.loading = "lazy";
+    img.className = className;
+    return img;
+}
+
+function renderUser(data) {
+    const user = getUser(data);
+    const card = element("div", undefined, "card profile");
+
+    const image = createImage(getImage(user), "avatar-image");
+    if (image) card.appendChild(image);
+    else card.appendChild(element("div", "◎", "avatar"));
+
+    const info = element("div");
+    info.appendChild(element("strong", user.username || "ユーザー"));
+    if (user.full_name) {
+        info.appendChild(element("p", user.full_name));
+    }
+
+    card.appendChild(info);
+    return card;
+}
+
+function renderMedia(data) {
+    const media = data.media_or_ad || data.media || data;
+    const user = media.user || {};
+    const card = element("article", undefined, "card post");
+
+    const header = element("div", undefined, "post-header");
+    const avatar = createImage(getImage(user), "post-avatar");
+
+    if (avatar) header.appendChild(avatar);
+
+    header.appendChild(element(
+        "strong",
+        user.username || "ユーザー"
+    ));
+
+    card.appendChild(header);
+
+    const image = createImage(getImage(media), "post-image");
+    if (image) card.appendChild(image);
+
+    const caption = media.caption?.text ||
+        media.caption_text ||
+        "";
+
+    if (caption) {
+        card.appendChild(element("p", caption, "post-caption"));
+    }
+
+    const stats = [];
+    if (media.like_count !== undefined) {
+        stats.push("♡ " + media.like_count);
+    }
+    if (media.comment_count !== undefined) {
+        stats.push("コメント " + media.comment_count);
+    }
+
+    if (stats.length) {
+        card.appendChild(element("p", stats.join("　"), "post-stats"));
+    }
+
+    if (!image && !caption && !stats.length) {
+        card.appendChild(element(
+            "pre",
+            JSON.stringify(data, null, 2),
+            "result"
+        ));
+    }
+
+    return card;
+}
+
+function renderItem(data) {
+    if (!data || typeof data !== "object") {
+        return element("div", String(data), "card");
+    }
+
+    const user = getUser(data);
+
+    if (
+        user &&
+        (user.username || user.full_name) &&
+        !data.media_or_ad &&
+        !data.image_versions2
+    ) {
+        return renderUser(data);
+    }
+
+    return renderMedia(data);
+}
+
+function showData(data, page) {
     content.innerHTML = "";
 
-    const card = document.createElement("div");
-    card.className = "card";
+    if (page === "account") {
+        content.appendChild(renderUser(data));
+        return;
+    }
 
-    const result = document.createElement("pre");
-    result.className = "result";
-    result.textContent = JSON.stringify(data, null, 2);
+    let items = [];
 
-    card.appendChild(result);
+    if (Array.isArray(data)) {
+        items = data;
+    } else if (Array.isArray(data?.items)) {
+        items = data.items;
+    } else if (Array.isArray(data?.feed_items)) {
+        items = data.feed_items;
+    } else if (Array.isArray(data?.users)) {
+        items = data.users;
+    } else if (Array.isArray(data?.threads)) {
+        items = data.threads;
+    }
+
+    if (items.length) {
+        items.forEach(item => {
+            content.appendChild(renderItem(item));
+        });
+        return;
+    }
+
+    const card = element("div", undefined, "card");
+    card.appendChild(element(
+        "pre",
+        JSON.stringify(data, null, 2),
+        "result"
+    ));
     content.appendChild(card);
+}
+
+function showError(error) {
+    content.innerHTML = "";
+    content.appendChild(
+        element("div", error.message || "エラーが発生しました", "card")
+    );
 }
 
 async function loadPage(page) {
@@ -83,22 +232,20 @@ async function loadPage(page) {
         };
 
         const data = await request(endpoints[page]);
-        showData(data);
+        showData(data, page);
     } catch (error) {
         showError(error);
     }
 }
 
 function showSearch() {
-    const card = document.createElement("div");
-    card.className = "card";
+    content.innerHTML = "";
 
-    const input = document.createElement("input");
-    input.placeholder = "ユーザー名などを検索";
+    const card = element("div", undefined, "card");
+    const input = element("input");
+    input.placeholder = "ユーザー名を検索";
 
-    const button = document.createElement("button");
-    button.className = "action-button";
-    button.textContent = "検索";
+    const button = element("button", "検索", "action-button");
 
     button.onclick = async () => {
         const query = input.value.trim();
@@ -108,7 +255,7 @@ function showSearch() {
             const data = await request(
                 "/api/search?q=" + encodeURIComponent(query)
             );
-            showData(data);
+            showData(data, "search");
         } catch (error) {
             showError(error);
         }
@@ -119,22 +266,19 @@ function showSearch() {
 }
 
 function showUpload() {
-    const card = document.createElement("div");
-    card.className = "card";
+    content.innerHTML = "";
 
-    const heading = document.createElement("h3");
-    heading.textContent = "写真を投稿";
+    const card = element("div", undefined, "card");
+    card.appendChild(element("h3", "写真を投稿"));
 
-    const file = document.createElement("input");
+    const file = element("input");
     file.type = "file";
-    file.accept = "image/*";
+    file.accept = "image/jpeg,image/png";
 
-    const caption = document.createElement("textarea");
+    const caption = element("textarea");
     caption.placeholder = "キャプションを入力";
 
-    const button = document.createElement("button");
-    button.className = "action-button";
-    button.textContent = "投稿";
+    const button = element("button", "投稿", "action-button");
 
     button.onclick = async () => {
         if (!file.files.length) {
@@ -153,8 +297,7 @@ function showUpload() {
                 method: "POST",
                 body: form
             });
-
-            showData(data);
+            showData(data, "upload");
         } catch (error) {
             showError(error);
         } finally {
@@ -162,7 +305,7 @@ function showUpload() {
         }
     };
 
-    card.append(heading, file, caption, button);
+    card.append(file, caption, button);
     content.appendChild(card);
 }
 
@@ -170,6 +313,7 @@ loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     loginError.textContent = "ログイン中...";
+
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
