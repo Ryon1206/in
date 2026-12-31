@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Instagram</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="login">
+        <form id="loginForm">
+            <h1>Instagram</h1>
+            <input id="username" placeholder="ユーザーネーム" required>
+            <input id="password" type="password" placeholder="パスワード" required>
+            <button type="submit">ログイン</button>
+            <p id="loginError"></p>
+        </form>
+    </div>
+
+    <div id="app" class="hidden">
+        <aside>
+            <h1>Instagram</h1>
+            <nav>
+                <button data-page="feed">⌂ ホーム</button>
+                <button data-page="search">⌕ 検索</button>
+                <button data-page="explore">▦ 発見</button>
+                <button data-page="threads">✉ メッセージ</button>
+                <button data-page="notifications">♡ 通知</button>
+                <button data-page="notes">☁ ノート</button>
+                <button data-page="create">＋ 作成</button>
+                <button data-page="account">◎ プロフィール</button>
+            </nav>
+            <button id="logout">ログアウト</button>
+        </aside>
+
+        <main>
+            <header>
+                <h2 id="title">ホーム</h2>
+            </header>
+            <section id="content"></section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
