@@ -1,1 +1,3 @@
+Flask
+gunicorn
 instagrapi>=3.2
