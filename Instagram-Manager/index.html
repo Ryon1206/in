@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ログイン画面 -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1 class="logo">Instagram</h1>
+            <input type="text" id="username" placeholder="ユーザーネーム">
+            <input type="password" id="password" placeholder="パスワード">
+            <button onclick="login()">ログイン</button>
+            <p id="login-message"></p>
+        </div>
+    </div>
+
+    <!-- ホーム画面 -->
+    <div id="home-screen" style="display:none;">
+
+        <aside class="sidebar">
+            <h2 class="logo">Instagram</h2>
+
+            <nav>
+                <div onclick="showPage('ホーム')">⌂ ホーム</div>
+                <div onclick="showPage('検索')">⌕ 検索</div>
+                <div onclick="showPage('発見')">▦ 発見</div>
+                <div onclick="showPage('リール')">▷ リール</div>
+                <div onclick="showPage('DM')">✉ メッセージ</div>
+                <div onclick="showPage('通知')">♡ 通知</div>
+                <div onclick="showPage('投稿')">＋ 作成</div>
+                <div onclick="showPage('プロフィール')">◎ プロフィール</div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h2 id="page-title">ホーム</h2>
+
+            <section class="stories">
+                <div class="story">＋<br>ストーリーズ</div>
+                <div class="story">👤<br>ユーザー1</div>
+                <div class="story">👤<br>ユーザー2</div>
+                <div class="story">👤<br>ユーザー3</div>
+            </section>
+
+            <section class="post">
+                <div class="post-header">
+                    <div class="avatar">R</div>
+                    <b>ryon_official</b>
+                </div>
+
+                <div class="post-image">
+                    Instagram
+                </div>
+
+                <div class="post-actions">
+                    ♡　♡　✉　♧
+                </div>
+
+                <p><b>ryon_official</b> Instagram Managerへようこそ！</p>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
